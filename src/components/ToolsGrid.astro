@@ -1,0 +1,23 @@
+---
+import ToolsItem from '../components/ToolsItem.svelte';
+
+interface Props {
+    title: string;
+    description?: string | null;
+    tools: { title: string; image: string; link: string }[];
+}
+
+const { title, description, tools } = Astro.props;
+---
+
+<section class="tools text-center py-[80px]">
+    <h2 class="text-[35px] font-bold mb-4">{title}</h2>
+    {description && <p class="tools-label text-text-light text-lg mb-10">{description}</p> }
+
+    <div class="tools-grid flex flex-col justify-center items-center gap-[30px] mx-auto max-w-[600px] md:flex-row flex-wrap">
+
+        <ToolsItem tools={tools} client:load />
+
+    </div>
+</section>
+
